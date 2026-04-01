@@ -118,11 +118,7 @@ class DiscordListener(discord.Client):
             Human-readable product name
         """
         # Map of known SKUs to product names
-        sku_to_name = {
-            "uvc-g6-180": "G6 180",
-            "uvc-g6-pro-entry": "G6 Pro Entry",
-            "utr": "UniFi Travel Router",
-        }
+        sku_to_name = {}
 
         role_lower = role_name.lower()
         if role_lower in sku_to_name:

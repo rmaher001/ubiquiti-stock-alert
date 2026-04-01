@@ -9,10 +9,7 @@ discord:
 
   # Discord roles to watch for (these trigger instant alerts)
   # These should match the role names in UbiquitiStockAlerts
-  watched_roles:
-    - "UVC-G6-180"
-    - "UVC-G6-Pro-Entry"
-    - "UTR"
+  watched_roles: []
 
 store_poller:
   # Enable/disable direct store.ui.com polling (backup method)
@@ -22,16 +19,7 @@ store_poller:
   interval_seconds: 60
 
   # Products to monitor directly on store.ui.com
-  products:
-    - sku: "uvc-g6-180"
-      name: "G6 180"
-      url: "https://store.ui.com/us/en/category/cameras-dome-turret/products/uvc-g6-180"
-    - sku: "uvc-g6-pro-entry"
-      name: "G6 Pro Entry"
-      url: "https://store.ui.com/us/en/category/door-access-readers/products/uvc-g6-pro-entry"
-    - sku: "utr"
-      name: "UniFi Travel Router"
-      url: "https://store.ui.com/us/en/category/wifi-special-devices/products/utr"
+  products: []
 
 home_assistant:
   # Webhook URL - replace with your HA instance

@@ -95,9 +95,7 @@ Target: Proxmox LXC with Docker
 
 | Product | SKU | Role in Discord |
 |---------|-----|-----------------|
-| G6 180 | UVC-G6-180 | @UVC-G6-180 |
-| G6 Pro Entry | UVC-G6-Pro-Entry | @UVC-G6-Pro-Entry |
-| UniFi Travel Router | UTR | @UTR |
+| *(none — all purchased)* | | |
 
 ## Discord Self-Bot Notes
 

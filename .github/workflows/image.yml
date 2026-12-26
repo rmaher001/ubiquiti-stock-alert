@@ -1,0 +1,38 @@
+# Builds the image and starts it once without a configuration; the program must say so
+# and stop. A tag v1.2.3 also publishes it as ghcr.io/rmaher001/ubiquiti-stock-alert:1.2.3.
+name: image
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/rmaher001/ubiquiti-stock-alert
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build it
+        run: docker build --tag "$IMAGE:test" .
+      - name: Start it as the server does, without a configuration
+        run: |
+          out=$(docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 "$IMAGE:test" 2>&1) && { echo "it did not stop"; exit 1; }
+          echo "$out"
+          grep -q "Configuration file not found" <<< "$out"
+      - name: Publish it
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+          docker tag "$IMAGE:test" "$IMAGE:${GITHUB_REF_NAME#v}"
+          docker push "$IMAGE:${GITHUB_REF_NAME#v}"

@@ -36,7 +36,6 @@ A self-hosted stock monitoring system for Ubiquiti products that:
 ```
 ubiquiti-stock-alert/
 ├── CLAUDE.md           # This file
-├── docker-compose.yml  # Docker deployment
 ├── Dockerfile          # Container build
 ├── config.yaml         # Configuration (contains secrets - DO NOT COMMIT)
 ├── config.example.yaml # Example config (safe to commit)
@@ -73,17 +72,14 @@ python src/main.py
 
 ### Docker Build & Run
 ```bash
-docker-compose up --build
+docker build -t stock-alert . && docker run --rm -v "$PWD/config.yaml:/app/config.yaml:ro" stock-alert
 ```
 
 ## Deployment
 
-Target: Proxmox LXC with Docker
-
-1. Create LXC container or use existing Docker host
-2. Clone repo
-3. Copy config.example.yaml to config.yaml and fill in values
-4. Run `docker-compose up -d`
+A tag `v1.2.3` builds and publishes `ghcr.io/rmaher001/ubiquiti-stock-alert:1.2.3`
+(`.github/workflows/image.yml`). The server runs that image, pinned by its digest, with
+`config.yaml` mounted read-only at `/app/config.yaml`.
 
 ## Key Dependencies
 
@@ -127,7 +123,7 @@ HA receives alerts at: `POST /api/webhook/ubiquiti_stock_alert`
 ### Discord connection issues
 - Check token is valid (not expired/banned)
 - Verify secondary account still in UbiquitiStockAlerts server
-- Check container logs: `docker-compose logs -f`
+- Check the container's logs: `docker logs stock-alert`
 
 ### No alerts received
 - Verify roles are subscribed in Discord (checkmarks)

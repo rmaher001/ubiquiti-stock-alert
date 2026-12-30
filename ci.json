@@ -1,0 +1,2 @@
+{"test": ["sh", "-c", "uv run --no-project --python 3.11 --with-requirements requirements-test.txt pytest -q"],
+ "deploy": "none"}

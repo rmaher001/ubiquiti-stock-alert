@@ -2,7 +2,7 @@
 # uses; the rest come with them.
 discord.py-self==2.0.1        # Discord as a user account, not a bot
 aiohttp==3.14.4
-PyYAML==6.0.3
+PyYAML==6.0.5
 beautifulsoup4==4.15.0        # store pages
 aiohappyeyeballs==2.6.1
 aiosignal==1.4.0

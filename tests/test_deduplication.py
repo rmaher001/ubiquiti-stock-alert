@@ -62,3 +62,7 @@ def test_clear_one_sku_and_clear_all():
     assert not engine.should_alert("b")
     engine.clear()
     assert engine.should_alert("b")
+
+
+def test_ci_gate_red_proof():
+    assert False, "deliberately red: proves a failing check blocks merge"

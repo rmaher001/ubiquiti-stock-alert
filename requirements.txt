@@ -1,7 +1,7 @@
 # Exact versions, so every build is the same program. The first four are what the app
 # uses; the rest come with them.
 discord.py-self==2.0.1        # Discord as a user account, not a bot
-aiohttp==3.13.2
+aiohttp==3.14.4
 PyYAML==6.0.3
 beautifulsoup4==4.14.3        # store pages
 aiohappyeyeballs==2.6.1

@@ -133,3 +133,7 @@ HA receives alerts at: `POST /api/webhook/ubiquiti_stock_alert`
 ### Store poller not working
 - Check store.ui.com isn't rate-limiting (60s minimum interval)
 - Verify product SKUs are correct
+
+## Tests
+
+`pytest` runs the tests; the job `test` runs them on every pull request and is required before a merge to main.

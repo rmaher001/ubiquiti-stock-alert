@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Updates of what this repo uses. Small steps merge by themselves: the required checks run the tests with each new version and build the image. A merge publishes nothing, only a vX.Y.Z tag does. The Python version (Dockerfile and test workflow, the same one) waits for a person",
+  "extends": ["local>rmaher001/homelab-infra//renovate/tested"]
+}

@@ -6,7 +6,7 @@ PyYAML==6.0.5
 beautifulsoup4==4.15.0        # store pages
 aiohappyeyeballs==2.7.1
 aiosignal==1.4.0
-attrs==25.4.0
+attrs==26.1.0
 discord-protos==0.0.2
 frozenlist==1.8.0
 idna==3.22

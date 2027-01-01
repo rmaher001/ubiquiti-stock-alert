@@ -7,7 +7,7 @@ beautifulsoup4==4.15.0        # store pages
 aiohappyeyeballs==2.7.1
 aiosignal==1.4.0
 attrs==26.1.0
-discord-protos==0.0.2
+discord-protos==1.2.455
 frozenlist==1.8.0
 idna==3.22
 multidict==6.9.1
